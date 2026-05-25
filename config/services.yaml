@@ -1,0 +1,19 @@
+parameters:
+    course_upload_dir: '%kernel.project_dir%/public/uploads/courses'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+
+    App\File\Uploader\OnServerFileUploader:
+        arguments:
+            $baseDirectory: '%course_upload_dir%'
+
+    App\File\Uploader\FileUploaderInterface: '@App\File\Uploader\OnServerFileUploader'
+    App\Course\Persister\CoursePersisterInterface: '@App\Course\Persister\DefaultCoursePersister'
+    App\Course\Fetcher\CourseFetcherInterface: '@App\Course\Fetcher\DefaultCourseFetcher'
+    App\Account\Handler\Strategy\AccountHandlerStrategyInterface: '@App\Account\Handler\Strategy\DatabaseAccountHandlerStrategy'
